@@ -5,11 +5,14 @@ import { PostStream } from './components/PostStream.tsx'
 import { StoriesStrip } from './components/StoriesStrip.tsx'
 import { MOCK_POSTS, MOCK_STORIES } from './data/mockFeed.ts'
 import { useAuthUser } from './hooks/useAuthUser.ts'
+import { useSocialFeed } from './hooks/useSocialFeed.ts'
 import { logout } from './lib/firebase.ts'
 
 export default function App() {
   const authState = useAuthUser()
   const [authDialogOpen, setAuthDialogOpen] = useState(false)
+  // Dữ liệu mẫu làm trang đầu tới khi có GET /api/v2/posts (EX2).
+  const feed = useSocialFeed(MOCK_POSTS)
 
   return (
     <>
@@ -37,7 +40,10 @@ export default function App() {
       <main className="app-main">
         <StoriesStrip stories={MOCK_STORIES} />
         <EvidenceUploadForm canPost={authState.status === 'signed-in'} />
-        <PostStream posts={MOCK_POSTS} />
+        <p className="muted feed-status">
+          Realtime: {feed.connection === 'disabled' ? 'chưa cấu hình Pusher' : feed.connection}
+        </p>
+        <PostStream posts={feed.posts} />
       </main>
       <AuthDialog open={authDialogOpen} onClose={() => setAuthDialogOpen(false)} />
     </>
