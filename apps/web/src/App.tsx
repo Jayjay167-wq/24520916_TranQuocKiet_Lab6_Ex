@@ -21,6 +21,11 @@ export default function App() {
           <h1>Evidence Feed</h1>
           <div className="auth-status">
             {authState.status === 'loading' && <span aria-live="polite">Đang kiểm tra đăng nhập…</span>}
+            {authState.status === 'unavailable' && (
+              <span className="muted" role="status">
+                Đăng nhập chưa được cấu hình
+              </span>
+            )}
             {authState.status === 'signed-out' && (
               <button type="button" className="btn-primary" onClick={() => setAuthDialogOpen(true)}>
                 Đăng nhập

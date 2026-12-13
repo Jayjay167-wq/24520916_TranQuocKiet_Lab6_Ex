@@ -21,7 +21,7 @@ const ApiErrorBodySchema = z.object({
 })
 
 async function getIdToken(): Promise<string> {
-  const user = auth.currentUser
+  const user = auth?.currentUser
   if (!user) throw new ApiError(401, 'Bạn cần đăng nhập để thực hiện thao tác này.')
   return user.getIdToken()
 }

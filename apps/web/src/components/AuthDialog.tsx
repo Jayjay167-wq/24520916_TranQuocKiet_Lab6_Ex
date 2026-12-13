@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { FirebaseError } from 'firebase/app'
 import { z } from 'zod'
-import { loginWithEmail, registerWithEmail } from '../lib/firebase.ts'
+import { FirebaseConfigError, loginWithEmail, registerWithEmail } from '../lib/firebase.ts'
 
 const LoginSchema = z.object({
   email: z.email({ error: 'Email không hợp lệ' }),
@@ -30,6 +30,7 @@ const FIREBASE_ERROR_MESSAGES: Record<string, string> = {
 }
 
 function toMessage(error: unknown): string {
+  if (error instanceof FirebaseConfigError) return error.message
   if (error instanceof FirebaseError) {
     return FIREBASE_ERROR_MESSAGES[error.code] ?? `Lỗi Firebase (${error.code}).`
   }
