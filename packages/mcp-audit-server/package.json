@@ -13,10 +13,13 @@
     "start": "node dist/src/index.js",
     "inspect": "npx @modelcontextprotocol/inspector node dist/src/index.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "agent": "tsx agent/cli.ts",
+    "agent:mock": "tsx agent/cli.ts --mock"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.0.0",
+    "ai": "^7.0.0",
     "zod": "^4.1.0"
   },
   "devDependencies": {
