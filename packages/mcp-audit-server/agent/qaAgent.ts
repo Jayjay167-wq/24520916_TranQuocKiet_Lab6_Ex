@@ -142,7 +142,7 @@ export async function runQaAgent({
     }
 
     if (responses.length === 0 || stepsUsed >= maxSteps) {
-      return { text: result.text, stepsUsed, stoppedBy: result.stoppedBy, approvals }
+      return { text: result.text, stepsUsed, stoppedBy: result.stoppedBy ?? (stepsUsed >= maxSteps ? 'step-limit' : 'finished'), approvals }
     }
     messages.push({ role: 'tool', content: responses })
   }
