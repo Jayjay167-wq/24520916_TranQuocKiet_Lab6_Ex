@@ -17,6 +17,14 @@ const EnvSchema = z.object({
   PUSHER_KEY: z.string().min(1),
   PUSHER_SECRET: z.string().min(1),
   PUSHER_CLUSTER: z.string().min(1),
+
+  CLOUDINARY_CLOUD_NAME: z.string().min(1),
+  CLOUDINARY_API_KEY: z.string().min(1),
+  CLOUDINARY_API_SECRET: z.string().min(1),
+  CLOUDINARY_UPLOAD_FOLDER: z
+    .string()
+    .regex(/^[\w-]+(\/[\w-]+)*$/, { error: 'Folder chỉ gồm chữ, số, _, - và dấu /' })
+    .default('lab6/evidence'),
 })
 
 const result = EnvSchema.safeParse(process.env)

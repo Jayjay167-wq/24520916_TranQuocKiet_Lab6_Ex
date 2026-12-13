@@ -2,6 +2,7 @@ import cors from 'cors'
 import express from 'express'
 import { env } from './config/env.js'
 import { errorHandler, notFound } from './middleware/errorHandler.js'
+import { mediaRouter } from './routes/media.js'
 import { postsRouter } from './routes/posts.js'
 
 export function createApp() {
@@ -15,6 +16,7 @@ export function createApp() {
     res.json({ ok: true })
   })
   app.use('/api/v2/posts', postsRouter)
+  app.use('/api/v2/media', mediaRouter)
 
   app.use(notFound)
   app.use(errorHandler)
