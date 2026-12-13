@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from 'react'
+import { useCallback, useEffect, useReducer, useState } from 'react'
 import Pusher from 'pusher-js'
 import type { Post } from '../types/post.ts'
 import { createFeedState, feedReducer } from './feedReducer.ts'
@@ -16,6 +16,8 @@ export type SocialFeed = {
   posts: readonly Post[]
   rejectedCount: number
   connection: FeedConnection
+  /** Đưa bài vừa đăng vào feed ngay; đi qua cùng reducer nên Pusher bắn lại cùng _id sẽ bị bỏ. */
+  addPost: (post: Post) => void
 }
 
 /**
@@ -27,6 +29,10 @@ export function useSocialFeed(initialPosts: readonly Post[] = []): SocialFeed {
   const [connection, setConnection] = useState<FeedConnection>(
     PUSHER_KEY && PUSHER_CLUSTER ? 'initialized' : 'disabled',
   )
+
+  const addPost = useCallback((post: Post) => {
+    dispatch({ type: 'inserted', payload: post })
+  }, [])
 
   useEffect(() => {
     if (!PUSHER_KEY || !PUSHER_CLUSTER) return
@@ -52,5 +58,5 @@ export function useSocialFeed(initialPosts: readonly Post[] = []): SocialFeed {
     }
   }, [])
 
-  return { posts: state.posts, rejectedCount: state.rejectedCount, connection }
+  return { posts: state.posts, rejectedCount: state.rejectedCount, connection, addPost }
 }

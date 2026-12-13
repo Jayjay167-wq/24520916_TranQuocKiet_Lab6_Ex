@@ -39,7 +39,11 @@ export default function App() {
       </header>
       <main className="app-main">
         <StoriesStrip stories={MOCK_STORIES} />
-        <EvidenceUploadForm canPost={authState.status === 'signed-in'} />
+        <EvidenceUploadForm
+          canPost={authState.status === 'signed-in'}
+          onPosted={feed.addPost}
+          onRequestSignIn={() => setAuthDialogOpen(true)}
+        />
         <p className="muted feed-status">
           Realtime: {feed.connection === 'disabled' ? 'chưa cấu hình Pusher' : feed.connection}
         </p>

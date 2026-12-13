@@ -307,3 +307,52 @@ button:disabled {
 .upload-form form > button {
   margin-bottom: 0.5rem;
 }
+
+/* Media upload (EX2-T3) */
+.upload-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.progress-track {
+  flex: 1 1 12rem;
+  height: 0.625rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #2563eb;
+  transition: width 0.15s linear;
+}
+
+.progress-label {
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.upload-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 12rem;
+  border-radius: 0.5rem;
+}
+
+.upload-signin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill {
+    transition: none;
+  }
+}

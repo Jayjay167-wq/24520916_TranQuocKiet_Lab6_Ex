@@ -91,4 +91,19 @@ describe('feedReducer', () => {
     expect(state.posts.map((post) => post._id)).toEqual([second._id, incomingPayload._id, existingPost._id])
     expect(state.rejectedCount).toBe(1)
   })
+
+  it('bài tự đăng (addPost) rồi Pusher bắn về cùng _id: chỉ 1 card', () => {
+    const created: Post = { ...incomingPayload, likeCount: 0, verified: false }
+    let state = createFeedState([existingPost])
+    state = feedReducer(state, { type: 'inserted', payload: created })
+    const afterLocal = state
+    // Payload Pusher là JSON thô từ change stream (có updatedAt, không có field default).
+    state = feedReducer(state, {
+      type: 'inserted',
+      payload: { ...incomingPayload, updatedAt: incomingPayload.createdAt },
+    })
+
+    expect(state).toBe(afterLocal)
+    expect(state.posts.map((post) => post._id)).toEqual([incomingPayload._id, existingPost._id])
+  })
 })
